@@ -271,7 +271,15 @@ platform key. Device management apps are refused. Settings has a **Blocked apps*
 one's system page, where you can restrict its battery use, force stop or disable it.
 
 This limits what the launcher opens. It does not stop an app that the system, a notification or
-another app starts.
+another app starts. To stop the others from running at all, use the phone's debug shell from a computer
+or Termux. It disables (never deletes) everything off the list, shows the plan first, and can be undone:
+
+```sh
+python3 scripts/lockdown.py            # preview
+python3 scripts/lockdown.py --apply    # disable, and save an undo file
+```
+
+It leaves on the Play Store and Play services (for updates), your keyboard, the home app and emergency apps.
 
 ### What the app is allowed to do
 
