@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Döküntüsüz</string>
-    <string name="accessibility_service_name">OlauncherCF Eylem Servisi</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Eylem Servisi</string>
     <string name="app">Uygulama</string>
     <string name="set_as_default_launcher">Varsayılan başlatıcı olarak ayarla</string>
     <string name="app_text_color">Metin rengi</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Nasıl çalışır:
        \nÇift dokunduğunuzda ekran kararır ve telefon 5 saniye içinde kendini kilitler.
          \n\nBu süre boyunca, telefonu hemen tamamen kilitlemek için <b>kilidini açmak</b> için iki kez veya istediğiniz zaman üç kez dokunabilirsiniz.
-         \n\nNot: Olauncher ı silmeye karar verirseniz, önce bunu KAPATIN. Teşekkürler.</string>
+         \n\nNot: Spinup Launcher ı silmeye karar verirseniz, önce bunu KAPATIN. Teşekkürler.</string>
     <string name="auto_show_keyboard">Klavyeyi otomatik göster</string>
     <string name="hide">Gizle</string>
     <string name="status_bar">Durum çubuğunu göster</string>

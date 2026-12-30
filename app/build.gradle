@@ -14,11 +14,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "app.olaunchercf"
+        applicationId "io.spinup.launcher"
         minSdkVersion 23
         targetSdkVersion 33
-        versionCode 34
-        versionName "v1.6.6"
+        versionCode 1
+        versionName "0.1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -68,7 +68,7 @@ android {
     lint {
         abortOnError false
     }
-    namespace 'app.olaunchercf'
+    namespace 'io.spinup.launcher'
 }
 
 dependencies {

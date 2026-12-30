@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Rommelvrij</string>
-    <string name="accessibility_service_name">OlauncherCF Acties Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Acties Service</string>
     <string name="app">Applicatie</string>
     <string name="set_as_default_launcher">Stel in als standaard launcher</string>
     <string name="app_text_color">Tekst kleur</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Hoe het werkt:
         \nZodra je dubbeltikt, zal het scherm donker worden, en de telefoon zal zichzelf vergrendelen binnen 5 seconden.
         \n\nJe kunt inmiddels dubbeltikken om te <b>ontgrendelen</b> of driemaal tikken om de telefoon onmiddelijk te vergrendelen.
-        \n\nLet op: Schakel dit eerst uit als je besluit om Olauncher te verwijderen. Bedankt.</string>
+        \n\nLet op: Schakel dit eerst uit als je besluit om Spinup Launcher te verwijderen. Bedankt.</string>
     <string name="auto_show_keyboard">Toon toetsenbord automatisch</string>
     <string name="hide">Verbergen</string>
     <string name="status_bar">Toon statusbalk</string>

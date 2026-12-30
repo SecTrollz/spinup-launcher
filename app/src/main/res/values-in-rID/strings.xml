@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">Aplikasi</string>
     <string name="set_as_default_launcher">Atur sebagai launcher default</string>
     <string name="app_text_color">Warna teks</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Cara kerja:
         \nSaat Anda mengetuk dua kali, layar akan menjadi gelap dan perangkat Anda akan terkunci dalam 5 detik.
         \n\nDi saat itu, Anda dapat mengetuk dua kali untuk <b>membuka</b> atau ketuk tiga kali untuk mengunci perangkat dengan langsung.
-        \n\nCatatan: MATIKAN opsi ini apabila Anda akan menghapus Olauncher. Terima kasih.</string>
+        \n\nCatatan: MATIKAN opsi ini apabila Anda akan menghapus Spinup Launcher. Terima kasih.</string>
     <string name="auto_show_keyboard">Otomatis tampilkan papan ketik</string>
     <string name="hide">Sembunyikan</string>
     <string name="status_bar">Tampilkan status bar</string>

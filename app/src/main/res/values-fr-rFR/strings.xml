@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">App</string>
     <string name="set_as_default_launcher">Définir comme lanceur par défaut</string>
     <string name="app_text_color">Couleur du texte</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Comment cela fonctionne t-il:
         \nLorsque vous appuyez deux fois, l\'écran s\'éteint et le téléphone se verrouille dans les 5 secondes.
         \n\nPendant ce temps, vous pouvez double-taper pour <b>déverrouiller</b> ou triple-taper à tout moment pour verrouiller immédiatement et complètement le téléphone.
-        \n\nNote: Désactivez d\'abord cette fonction si vous décidez la suppression d\'Olauncher. Merci.</string>
+        \n\nNote: Désactivez d\'abord cette fonction si vous décidez la suppression d\'Spinup Launcher. Merci.</string>
     <string name="auto_show_keyboard">Affichage automatique du clavier</string>
     <string name="hide">Masquer</string>
     <string name="status_bar">Afficher la barre d\'état</string>

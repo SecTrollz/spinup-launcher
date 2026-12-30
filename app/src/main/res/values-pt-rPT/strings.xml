@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Livre de Desordem</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">App</string>
     <string name="set_as_default_launcher">Definir como launcher predefinido</string>
     <string name="app_text_color">Cor do texto</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Como funciona:
     \nDepois de tocar duas vezes, o ecrã ficará escuro e o telemóvel será bloqueado em 5 segundos.
     \n\nDurante esse período, tu podes tocar duas vezes para <b>desbloquear</b> ou tocar três vezes a qualquer momento para bloquear totalmente o telemóvel imediatamente.
-    \n\nObservação: DESLIGUE primeiro se tu decidires apagar o Olauncher. Obrigado.</string>
+    \n\nObservação: DESLIGUE primeiro se tu decidires apagar o Spinup Launcher. Obrigado.</string>
     <string name="auto_show_keyboard">Exibir teclado automaticamente</string>
     <string name="hide">Ocultar</string>
     <string name="status_bar">Exbir barra de status</string>

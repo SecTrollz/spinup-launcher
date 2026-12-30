@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">Servizio Azioni OlauncherCF</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Servizio Azioni Spinup Launcher</string>
     <string name="app">Applicazione</string>
     <string name="set_as_default_launcher">Imposta come launcher predefinito</string>
     <string name="app_text_color">Colore del testo</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Come funziona:
         \nCon il doppio tocco, lo schermo si oscura e il telefono si blocca in 5 secondi.
         \n\nIn questo momento, puoi usare il doppio tocco per  <b>sbloccare</b> oppure puoi bloccare subito il telefono con il triplo tocco.
-        \n\nNote: Disabilita se decidi di rimuovere Olauncher. Grazie.</string>
+        \n\nNote: Disabilita se decidi di rimuovere Spinup Launcher. Grazie.</string>
     <string name="auto_show_keyboard">Mostra la tastiera</string>
     <string name="hide">Nascondi</string>
     <string name="status_bar">Mostra la barra di stato</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">Serviço de Ações do OlauncherCF</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Serviço de Ações do Spinup Launcher</string>
     <string name="app">Aplicativo</string>
     <string name="set_as_default_launcher">Definir como Launcher padrão</string>
     <string name="app_text_color">Cor do texto</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Como funciona:
         \nUma vez que você dê um toque duplo a tela escurecerá e o telefone se bloqueará dentro de 5 segundos.
         \n\nDurante este período Você pode clicar duas vezes para <b>desbloquear</b> ou triplo toque a qualquer momento para bloquear totalmente o telefone imediatamente.
-        \n\nNota: Desligue esta opção primeiro se decidir excluir o Olauncher. Muito obrigado.</string>
+        \n\nNota: Desligue esta opção primeiro se decidir excluir o Spinup Launcher. Muito obrigado.</string>
     <string name="auto_show_keyboard">Mostrar teclado automaticamente</string>
     <string name="hide">Ocultar</string>
     <string name="status_bar">Mostrar barra de status</string>
@@ -52,7 +52,7 @@
     <string name="system_default">Sistema</string>
     <string name="dark">Escuro</string>
     <string name="light">Claro</string>
-    <string name="accessibility_service_description">Este serviço de acessibilidade permite que o OlauncherCF faça certas ações, como bloquear a tela ou abrir as configurações rápidas.</string>
+    <string name="accessibility_service_description">Este serviço de acessibilidade permite que o Spinup Launcher faça certas ações, como bloquear a tela ou abrir as configurações rápidas.</string>
     <string name="open">Abrir link</string>
     <string name="copy">Copiar</string>
     <string name="close">Fechar</string>

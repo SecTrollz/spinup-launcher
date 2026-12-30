@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">OlauncherCF 操作服务</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher 操作服务</string>
     <string name="app">应用</string>
     <string name="set_as_default_launcher">设为默认启动器</string>
     <string name="app_text_color">文本颜色</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">工作方式：
         \n轻按两次后，屏幕会变暗，手机会在5秒内自动锁定。
         \n\n在此期间，你可以轻按两次 <b>解除锁定</b> 或在任何时候轻按三次立即完全锁定手机。
-        \n\n注意：若你决定删除Olauncher, 请先禁用此选项 。谢谢你。</string>
+        \n\n注意：若你决定删除Spinup Launcher, 请先禁用此选项 。谢谢你。</string>
     <string name="auto_show_keyboard">自动显示键盘</string>
     <string name="hide">隐藏</string>
     <string name="status_bar">显示状态栏</string>
@@ -52,7 +52,7 @@
     <string name="system_default">系统</string>
     <string name="dark">深色</string>
     <string name="light">浅色</string>
-    <string name="accessibility_service_description">此无障碍服务允许 OlauncherCF 执行特定操作，如锁定屏幕或打开快速设置。</string>
+    <string name="accessibility_service_description">此无障碍服务允许 Spinup Launcher 执行特定操作，如锁定屏幕或打开快速设置。</string>
     <string name="open">打开链接</string>
     <string name="copy">复制</string>
     <string name="close">关闭</string>

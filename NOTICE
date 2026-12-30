@@ -1,0 +1,6 @@
+Spinup Launcher is a modified version of Olauncher CF
+(https://github.com/OlauncherCF/OlauncherCF), which is based on Olauncher by
+tanujnotes (https://github.com/tanujnotes/Olauncher). Both are licensed GPL-3.0.
+
+Modified 2026-12-29: renamed and rebranded, and merged with the Spinup run broker,
+CLI and protocol. This work is distributed under GPL-3.0 (see LICENSE).

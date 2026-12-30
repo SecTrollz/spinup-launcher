@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">برنامه</string>
     <string name="set_as_default_launcher">تنظیم به عنوان لانچر اصلی</string>
     <string name="app_text_color">رنگ متن</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">چگونه کار می کند:
         \nوقتی دوبار ضربه بزنید، صفحه تاریک می‌شود و گوشی در عرض 5 ثانیه قفل می‌شود.
         \n\nدر این مدت، می‌توانید برای <b>باز کردن قفل</b> دو بار ضربه بزنید یا هر زمان که بخواهید سه ضربه بزنید تا فوراً تلفن را کاملاً قفل کنید.
-        \n\nتوجه: اگر تصمیم به حذف Olauncher دارید، ابتدا آن را خاموش کنید. متشکرم.</string>
+        \n\nتوجه: اگر تصمیم به حذف Spinup Launcher دارید، ابتدا آن را خاموش کنید. متشکرم.</string>
     <string name="auto_show_keyboard">نمایش خودکار صفحه کلید</string>
     <string name="hide">مخفی کردن</string>
     <string name="status_bar">نمابش نواروضعیت</string>

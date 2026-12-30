@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher ยุ่งเหยิงฟรี</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">แอป</string>
     <string name="set_as_default_launcher">ตั้งเป็นตัวเรียกใช้งานเริ่มต้น</string>
     <string name="app_text_color">สีข้อความ</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">มันทำงานอย่างไร:
         \nเมื่อคุณแตะสองครั้ง หน้าจอจะมืดและโทรศัพท์จะล็อกตัวเองใน 5 วินาที
         \n\nในระหว่างนี้ คุณสามารถแตะสองครั้งเพื่อ<b>ปลดล็อค</b> หรือแตะสามครั้งได้ตลอดเวลาเพื่อล็อคโทรศัพท์ทันที
-        \n\nหมายเหตุ: ให้ปิดการทำงานนี้ก่อน หากคุณตัดสินใจที่จะลบ Olauncher ขอขอบคุณ.</string>
+        \n\nหมายเหตุ: ให้ปิดการทำงานนี้ก่อน หากคุณตัดสินใจที่จะลบ Spinup Launcher ขอขอบคุณ.</string>
     <string name="auto_show_keyboard">แป้นพิมพ์แสดงอัตโนมัติ</string>
     <string name="hide">ซ่อน</string>
     <string name="status_bar">แสดงแถบสถานะ</string>

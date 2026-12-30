@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">OlauncherCF Служба действий</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Служба действий</string>
     <string name="app">Приложение</string>
     <string name="set_as_default_launcher">Назначить главным лаунчером</string>
     <string name="app_text_color">Цвет текста</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Как это работает:
         \nПосле двойного тапа экран погаснет, а телефон заблокируется через 5 секунд.
         \n\nВ это время вы можете дважды тапнуть, чтобы <b>разблокировать</b>, или трижды тапнуть, чтобы немедленно полностью заблокировать телефон.
-        \n\nПримечание. Сначала выключите этот параметр, если вы решите удалить Olauncher. Спасибо.</string>
+        \n\nПримечание. Сначала выключите этот параметр, если вы решите удалить Spinup Launcher. Спасибо.</string>
     <string name="auto_show_keyboard">Автопоказ клавиатуры</string>
     <string name="hide">Скрыть</string>
     <string name="status_bar">Показывать строку состояния</string>

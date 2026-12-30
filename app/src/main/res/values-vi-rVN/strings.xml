@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">Dịch vụ hành động OlauncherCF</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Dịch vụ hành động Spinup Launcher</string>
     <string name="app">Ứng Dụng</string>
     <string name="set_as_default_launcher">Đặt làm trình khởi chạy mặc định</string>
     <string name="app_text_color">Màu văn bản</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Làm thế nào nó hoạt động:
 \nSau khi bạn nhấn đúp, màn hình sẽ tối và điện thoại sẽ tự khóa sau 5 giây.
 \n\nTrong thời gian này, bạn có thể nhấn đúp để <b>mở khóa</b> hoặc nhấn ba lần bất kỳ lúc nào để khóa hoàn toàn điện thoại ngay lập tức.
-\n\nLưu ý: TẮT tính năng này trước nếu bạn quyết định xóa Olauncher. Cảm ơn.</string>
+\n\nLưu ý: TẮT tính năng này trước nếu bạn quyết định xóa Spinup Launcher. Cảm ơn.</string>
     <string name="auto_show_keyboard">Tự động chuyển đổi bàn phím</string>
     <string name="hide">Ẩn đi</string>
     <string name="status_bar">Hiển thanh trạng thái</string>
@@ -52,7 +52,7 @@
     <string name="system_default">Hệ thống</string>
     <string name="dark">Tối</string>
     <string name="light">Sáng</string>
-    <string name="accessibility_service_description">Dịch vụ trợ năng này cho phép OlauncherCF thực hiện một số hành động nhất định như khóa màn hình hoặc mở cài đặt nhanh.</string>
+    <string name="accessibility_service_description">Dịch vụ trợ năng này cho phép Spinup Launcher thực hiện một số hành động nhất định như khóa màn hình hoặc mở cài đặt nhanh.</string>
     <string name="open">Mở liên kết</string>
     <string name="copy">Sao Chép</string>
     <string name="close">Đóng</string>

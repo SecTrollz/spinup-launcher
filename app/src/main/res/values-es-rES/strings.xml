@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olauncher Clutter Free</string>
-    <string name="accessibility_service_name">Acciones de OlauncherCF</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Acciones de Spinup Launcher</string>
     <string name="app">Aplicación</string>
     <string name="set_as_default_launcher">Establecer como lanzador predeterminado</string>
     <string name="app_text_color">Color de texto</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Cómo funciona:
         \nUna vez toque dos veces, la pantalla se oscurecerá y el teléfono se bloqueará en 5 segundos.
         \n\nDurante este tiempo, puede tocar dos veces para <b>unlock</b> o toque tres veces en cualquier momento para bloquear el teléfono inmediatamente.
-        \n\nNota: Desactive esta opción antes de desinstalar Olauncher. Gracias.</string>
+        \n\nNota: Desactive esta opción antes de desinstalar Spinup Launcher. Gracias.</string>
     <string name="auto_show_keyboard">Teclado automático</string>
     <string name="hide">Ocultar</string>
     <string name="status_bar">Barra de estado</string>

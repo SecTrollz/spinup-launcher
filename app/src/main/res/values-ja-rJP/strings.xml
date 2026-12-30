@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">オランチャークラッターフリー</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="app_name">Spinup Launcher</string>
+    <string name="accessibility_service_name">Spinup Launcher Actions Service</string>
     <string name="app">アプリ</string>
     <string name="set_as_default_launcher">デフォルトのランチャーとして設定</string>
     <string name="app_text_color">テキストの色</string>
@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">使い方：
         \nダブルタップすると、画面が暗くなり、5 秒後に電話がロックされます。
         \n\nこの間、ダブルタップして<b>ロックを解除</b> またはいつでもトリプルタップして、電話をすぐに完全にロックします。
-        \n\n注: Olauncher を削除する場合は、まずこれをオフにしてください。ありがとうございました。</string>
+        \n\n注: Spinup Launcher を削除する場合は、まずこれをオフにしてください。ありがとうございました。</string>
     <string name="auto_show_keyboard">キーボードを自動表示</string>
     <string name="hide">隠れる</string>
     <string name="status_bar">ステータスバーを表示</string>

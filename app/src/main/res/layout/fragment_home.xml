@@ -47,6 +47,19 @@
             tools:text="Thu, 30 Dec" />
     </LinearLayout>
 
+    <!-- Opens the run broker -->
+    <TextView
+        android:id="@+id/spinupButton"
+        style="@style/TextDefault"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="56dp"
+        android:layout_marginEnd="24dp"
+        android:minHeight="48dp"
+        android:text="Spinup"
+        android:textSize="@dimen/date_size" />
+
     <!-- Home apps-->
     <LinearLayout
         android:id="@+id/homeAppsLayout"
