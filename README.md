@@ -283,15 +283,15 @@ It leaves on the Play Store and Play services (for updates), your keyboard, the 
 
 ### What the app is allowed to do
 
-- No internet permission. Three permissions: expand the status bar, open the alarm app, ask to uninstall an app.
+- **No permissions at all**, and no accessibility service. Lock, recents and notifications stay on the
+  system's own buttons and gestures; uninstall is on each app's system page.
 - It sees only apps that can be launched, not every installed package.
 - Only the home screen can be opened by other apps.
-- The optional accessibility service receives no events and cannot read the screen.
 - Taps are ignored while another app draws over it; the run screen also blocks screenshots.
 - A work-profile shortcut never falls back to your personal profile.
 - An imported backup is rejected whole if anything in it is unknown or out of range.
 
-CI fails if a permission or exposed component is added.
+CI fails if any permission, service or exposed component is added.
 
 ## Repository layout
 

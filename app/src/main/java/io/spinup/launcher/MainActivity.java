@@ -198,10 +198,6 @@ public final class MainActivity extends Activity {
         switch (prefs.action(slot)) {
             case OpenApp: openSlot(slot); break;
             case ShowAppList: showDrawer(DrawerScreen.LAUNCH, false); break;
-            case ShowNotification: statusBar("expandNotificationsPanel"); break;
-            case OpenQuickSettings: statusBar("expandSettingsPanel"); break;
-            case LockScreen: global(ActionService.LOCK_SCREEN); break;
-            case ShowRecents: global(ActionService.RECENTS); break;
             default: break;
         }
     }
@@ -214,7 +210,7 @@ public final class MainActivity extends Activity {
         } else if (slot.equals("SWIPE_RIGHT") || slot.equals("SWIPE_DOWN")) {
             openAllowed(new Intent(Intent.ACTION_DIAL));
         } else if (slot.equals("CLICK_CLOCK")) {
-            openAllowed(new Intent(AlarmClock.ACTION_SHOW_ALARMS));
+            openClock();
         } else if (slot.equals("CLICK_DATE")) {
             Uri now = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
                     .appendPath(String.valueOf(System.currentTimeMillis())).build();
@@ -238,6 +234,19 @@ public final class MainActivity extends Activity {
         return false;
     }
 
+    /** Opens the clock app's own icon, which needs no alarm permission. */
+    private void openClock() {
+        Policy policy = new Policy(this);
+        Intent alarms = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+        for (ResolveInfo r : getPackageManager().queryIntentActivities(alarms, 0)) {
+            if (policy.allows(r.activityInfo.applicationInfo)) {
+                launch(r.activityInfo.packageName, "", android.os.Process.myUserHandle());
+                return;
+            }
+        }
+        toast("No allowed app for this");
+    }
+
     boolean open(Intent intent) {
         try {
             startActivity(intent);
@@ -245,30 +254,6 @@ public final class MainActivity extends Activity {
         } catch (ActivityNotFoundException | SecurityException e) {
             return false;
         }
-    }
-
-    private void statusBar(String method) {
-        try {
-            Object service = getSystemService("statusbar");
-            Class.forName("android.app.StatusBarManager").getMethod(method).invoke(service);
-        } catch (ReflectiveOperationException | SecurityException e) {
-            toast("Unable to open the panel");
-        }
-    }
-
-    private void global(int action) {
-        ActionService service = ActionService.instance();
-        if (service != null) {
-            service.performGlobalAction(action);
-            return;
-        }
-        String name = new ComponentName(this, ActionService.class).flattenToString();
-        Bundle args = new Bundle();
-        args.putString(":settings:fragment_args_key", name);
-        open(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(":settings:fragment_args_key", name)
-                .putExtra(":settings:show_fragment_args", args));
     }
 
     boolean isDefaultHome() {

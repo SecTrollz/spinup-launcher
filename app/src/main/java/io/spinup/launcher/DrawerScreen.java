@@ -1,9 +1,7 @@
 package io.spinup.launcher;
 
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.os.Process;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -205,14 +203,6 @@ final class DrawerScreen {
                 main.openAppInfo(app.pkg, app.user);
             }
         });
-        info.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override public boolean onLongClick(View v) { // Android asks the user to confirm
-                main.open(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + app.pkg))
-                        .putExtra(Intent.EXTRA_USER, app.user));
-                return true;
-            }
-        });
-
         rows.add(row);
         list.addView(row.view);
     }

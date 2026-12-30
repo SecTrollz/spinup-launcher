@@ -6,11 +6,7 @@ import re
 import subprocess
 import sys
 
-PERMISSIONS = {
-    "android.permission.EXPAND_STATUS_BAR",
-    "com.android.alarm.permission.SET_ALARM",
-    "android.permission.REQUEST_DELETE_PACKAGES",
-}
+PERMISSIONS = set()
 # The home screen is the only thing other apps may open unguarded.
 OPEN = {"io.spinup.launcher.MainActivity"}
 
@@ -30,6 +26,8 @@ if permissions != PERMISSIONS:
 for tag, attrs in elements:
     if attrs.get("debuggable", "").endswith("0xffffffff"):
         bad.append("APK is debuggable")
+    if tag in ("service", "receiver", "provider"):
+        bad.append(f"unexpected {tag}: {attrs.get('name')}")
     if tag in ("activity", "activity-alias", "service", "receiver", "provider"):
         exported = attrs.get("exported", "").endswith("0xffffffff")
         print(f"{tag} {attrs['name']} exported={exported} guard={attrs.get('permission')}")

@@ -16,7 +16,10 @@ import java.util.regex.Pattern;
 public final class Settings {
     private Settings() {}
 
-    public enum Action { Disabled, OpenApp, LockScreen, ShowAppList, OpenQuickSettings, ShowRecents, ShowNotification }
+    public enum Action { Disabled, OpenApp, ShowAppList }
+
+    /** Actions that needed a permission; older backups load with them turned off. */
+    private static final Set<String> RETIRED = set("LockScreen", "OpenQuickSettings", "ShowRecents", "ShowNotification");
     public enum Align { Left, Center, Right }
     public enum Theme { System, Dark, Light }
     public enum Language {
@@ -80,6 +83,7 @@ public final class Settings {
             } else if (key.equals("text_size")) {
                 out.put(key, number(key, v, TEXT_MIN, TEXT_MAX));
             } else if (CHOICES.containsKey(key)) {
+                if (CHOICES.get(key) == Action.class && RETIRED.contains(v)) v = Action.Disabled.name();
                 boolean known = false;
                 for (Enum<?> c : CHOICES.get(key).getEnumConstants()) known |= c.name().equals(v);
                 check(known, key);

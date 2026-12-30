@@ -57,9 +57,8 @@ final class Prefs {
 
     /** The action bound to a gesture slot. */
     Action action(String slot) {
-        Action def = slot.equals("SWIPE_DOWN") ? Action.ShowNotification
-                : slot.equals("SWIPE_UP") ? Action.ShowAppList
-                : slot.equals("DOUBLE_TAP") ? Action.LockScreen : Action.OpenApp;
+        Action def = slot.equals("SWIPE_UP") ? Action.ShowAppList
+                : slot.equals("SWIPE_DOWN") || slot.equals("DOUBLE_TAP") ? Action.Disabled : Action.OpenApp;
         return choice(slot + "_ACTION", def);
     }
 

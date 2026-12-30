@@ -33,6 +33,9 @@ public final class SettingsCheck {
         ok("HOME_APPS_NUM", 15);
         ok("text_size", 18);
         ok("SWIPE_UP_ACTION", "ShowAppList");
+        if (!"Disabled".equals(Settings.validate(one("DOUBLE_TAP_ACTION", "LockScreen")).get("DOUBLE_TAP_ACTION"))) {
+            throw new AssertionError("retired action not turned off");
+        }
         ok("APP_PACKAGE_0", "com.example.app");
         ok("APP_USER_CLICK_DATE", "UserHandle{0}");
         ok("com.example.app", "My alias");

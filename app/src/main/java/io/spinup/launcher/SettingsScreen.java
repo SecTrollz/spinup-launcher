@@ -248,11 +248,7 @@ final class SettingsScreen {
     private String actionLabel(Action a) {
         switch (a) {
             case OpenApp: return s(R.string.open_app);
-            case LockScreen: return s(R.string.lock_screen);
-            case ShowNotification: return s(R.string.show_notifications);
             case ShowAppList: return s(R.string.show_app_list);
-            case OpenQuickSettings: return s(R.string.open_quick_settings);
-            case ShowRecents: return s(R.string.show_recents);
             default: return s(R.string.disabled);
         }
     }
