@@ -61,7 +61,11 @@ find("Spinup")
 print("home screen shown")
 
 def open_drawer():
-    swipe(w // 2, h * 3 // 4, w // 2, h // 4)
+    for attempt in range(1, 4):  # a slow emulator can drop the first gesture
+        swipe(w // 2, h * 3 // 4, w // 2, h // 4)
+        if not any(n.get("text") == "Swipe up for all apps" for n in nodes()):
+            return
+        print(f"swipe up not registered, attempt {attempt}")
 
 
 def resumed():
