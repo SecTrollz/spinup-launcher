@@ -3,4 +3,5 @@ Spinup Launcher is a modified version of Olauncher CF
 tanujnotes (https://github.com/tanujnotes/Olauncher). Both are licensed GPL-3.0.
 
 Modified 2026-12-29: renamed and rebranded, and merged with the Spinup run broker,
-CLI and protocol. This work is distributed under GPL-3.0 (see LICENSE).
+CLI and protocol.
+Modified 2026-12-30: the launcher rewritten in Java without third-party libraries. This work is distributed under GPL-3.0 (see LICENSE).

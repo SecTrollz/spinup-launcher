@@ -232,13 +232,22 @@ A failure must not skip authorization, accept an unverifiable result, broaden cl
 
 ## Build and use
 
-The CLI is Rust. `rustc` and `cargo` collect no telemetry. The app is Kotlin and Java, built with Gradle; no build scan or analytics plugin is applied.
+The CLI is Rust. The app is plain Java on Android's own APIs: **no third-party libraries**, no Kotlin, no Gradle.
 
 ```sh
 cargo build --release          # target/release/spinup
 cargo test
-./gradlew assembleDebug        # app/build/outputs/apk/debug/ (needs JDK 11 and the Android SDK)
+sudo apt-get install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 openjdk-17-jdk-headless
+sh scripts/build.sh            # build/spinup-unsigned.apk (Android 9 and newer)
 ```
+
+### Signing and installing
+
+Run `sh scripts/make-signing-key.sh` once, on your own computer. It creates your key, stores it in the
+repository's `release` environment and limits that environment to `main`. Every push to `main` then
+publishes a signed `spinup-launcher` artifact under Actions, after the tests and an emulator run pass.
+
+A new key means a new app identity: uninstall older debug builds first (export your settings before).
 
 ```sh
 spinup run --profile linux --image IMAGE@sha256:DIGEST -- COMMAND [ARG...]
@@ -253,7 +262,19 @@ spinup simulate -- COMMAND     # protocol simulator: executes nothing
 - The per-run key in the Linux profile is held in the CLI's memory. It exercises the same checks as the protocol, but the same host creates and verifies it, so it is **not** independent authorization.
 - Exit status is the command's own; `125` means Spinup refused or failed.
 
-The app is a text-based home screen. **Spinup**, top right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback. The app requests no internet permission.
+The app is a text-based home screen. **Spinup**, bottom right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback.
+
+### What the app is allowed to do
+
+- No internet permission. Three permissions: expand the status bar, open the alarm app, ask to uninstall an app.
+- It sees only apps that can be launched, not every installed package.
+- Only the home screen can be opened by other apps.
+- The optional accessibility service receives no events and cannot read the screen.
+- Taps are ignored while another app draws over it; the run screen also blocks screenshots.
+- A work-profile shortcut never falls back to your personal profile.
+- An imported backup is rejected whole if anything in it is unknown or out of range.
+
+CI fails if a permission or exposed component is added.
 
 ## Repository layout
 

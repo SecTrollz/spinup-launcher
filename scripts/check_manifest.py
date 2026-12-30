@@ -1,31 +1,43 @@
-"""Fail if a built app can use the network or exposes an unexpected component."""
-import glob
+"""Fail if the built APK gains a permission, an exposed component or a debug flag.
+
+usage: check_manifest.py APK
+"""
+import re
+import subprocess
 import sys
-import xml.etree.ElementTree as ET
 
-A = "{http://schemas.android.com/apk/res/android}"
-# The home screen entry points are the only things other apps may open unguarded.
-ALLOWED = {"io.spinup.launcher.MainActivity", "io.spinup.launcher.helper.FakeHomeActivity"}
+PERMISSIONS = {
+    "android.permission.EXPAND_STATUS_BAR",
+    "com.android.alarm.permission.SET_ALARM",
+    "android.permission.REQUEST_DELETE_PACKAGES",
+}
+# The home screen is the only thing other apps may open unguarded.
+OPEN = {"io.spinup.launcher.MainActivity"}
 
-paths = glob.glob("app/build/intermediates/merged_manifests/*/AndroidManifest.xml")
-if len(paths) < 2:
-    sys.exit(f"expected debug and release manifests, found {paths}")
+tree = subprocess.run(["aapt", "dump", "xmltree", sys.argv[1], "AndroidManifest.xml"],
+                      check=True, capture_output=True, text=True).stdout
+elements = []  # (tag, {attribute: value})
+for line in tree.splitlines():
+    if m := re.match(r"\s*E: ([\w-]+)", line):
+        elements.append((m[1], {}))
+    elif (m := re.match(r'\s*A: (?:android:)?(\w+)(?:\(0x\w+\))?=(?:"([^"]*)"|(.*))', line)) and elements:
+        elements[-1][1][m[1]] = m[2] if m[2] is not None else m[3]
+
 bad = []
-for path in paths:
-    root = ET.parse(path).getroot()
-    permissions = sorted(p.get(A + "name") for p in root.findall("uses-permission"))
-    print(path, *permissions, sep="\n  ")
-    if "android.permission.INTERNET" in permissions:
-        bad.append(f"{path}: has internet permission")
-    for c in root.find("application"):
-        if c.tag not in ("activity", "activity-alias", "service", "receiver", "provider"):
-            continue
-        name = c.get(A + "name")
-        if c.get(A + "exported") == "true":
-            guard = c.get(A + "permission")
-            print(f"  exported {c.tag} {name} guard={guard}")
-            if not guard and name not in ALLOWED:
-                bad.append(f"{path}: {name} is open to other apps")
+permissions = {a["name"] for t, a in elements if t.startswith("uses-permission")}
+if permissions != PERMISSIONS:
+    bad.append(f"permissions changed: {sorted(permissions)}")
+for tag, attrs in elements:
+    if attrs.get("debuggable", "").endswith("0xffffffff"):
+        bad.append("APK is debuggable")
+    if tag in ("activity", "activity-alias", "service", "receiver", "provider"):
+        exported = attrs.get("exported", "").endswith("0xffffffff")
+        print(f"{tag} {attrs['name']} exported={exported} guard={attrs.get('permission')}")
+        if exported and not attrs.get("permission") and attrs["name"] not in OPEN:
+            bad.append(f"{attrs['name']} is open to other apps")
+        if "exported" not in attrs:
+            bad.append(f"{attrs['name']} does not say whether it is exported")
+print("permissions:", *sorted(permissions), sep="\n  ")
 if bad:
     sys.exit("\n".join(bad))
 print("manifest check passed")

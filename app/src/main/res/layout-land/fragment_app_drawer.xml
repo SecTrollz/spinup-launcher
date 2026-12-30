@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
@@ -10,27 +8,19 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
         android:layout_marginTop="24dp"
         android:animateLayoutChanges="true"
         android:orientation="horizontal">
 
-        <androidx.appcompat.widget.SearchView
+        <EditText
             android:id="@+id/search"
+            style="@style/AppSearchText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="end"
-            android:imeOptions="actionSearch"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="0dp"
-            android:textCursorDrawable="@null"
-            app:closeIcon="@null"
-            app:iconifiedByDefault="false"
-            app:queryBackground="@null"
-            app:queryHint="__"
-            app:searchIcon="@null"
-            app:theme="@style/AppSearchText" />
+            android:hint="__" />
 
         <TextView
             android:id="@+id/drawerButton"
@@ -39,7 +29,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginEnd="24dp"
-            android:paddingVertical="@dimen/app_padding_vertical"
+            android:paddingTop="@dimen/app_padding_vertical"
+        android:paddingBottom="@dimen/app_padding_vertical"
             android:text="@string/rename"
             android:textAllCaps="true"
             android:visibility="gone" />
@@ -57,19 +48,25 @@
         android:text="@string/app_drawer_tips"
         android:textColor="?attr/primaryColor"
         android:textSize="16sp"
-        android:visibility="gone"
-        tools:visibility="visible" />
+        android:visibility="gone" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
+    <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginHorizontal="24dp"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
         android:layout_marginTop="80dp"
-        android:clipChildren="false"
+        android:paddingBottom="24dp"
         android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:paddingBottom="24dp" />
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
 
     <TextView
         android:id="@+id/listEmptyHint"

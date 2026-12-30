@@ -29,6 +29,9 @@ public final class RunActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        // No screenshots, and no taps while another app draws over the approval screen.
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (16 * getResources().getDisplayMetrics().density);
@@ -90,14 +93,17 @@ public final class RunActivity extends Activity {
     private void confirm() {
         final int i = workloadPicker.getSelectedItemPosition();
         final String profile = (String) profilePicker.getSelectedItem();
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Run with " + profile + "?")
                 .setMessage(commands.get(i) + "\n\n" + Broker.limitations(profile))
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Run", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) { start(profile, i); }
                 })
-                .show();
+                .create();
+        dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.getWindow().getDecorView().setFilterTouchesWhenObscured(true);
+        dialog.show();
     }
 
     private void start(String profile, int i) {

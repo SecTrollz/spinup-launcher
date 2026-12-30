@@ -5,7 +5,8 @@
     android:layout_height="wrap_content"
     android:layout_weight="1"
     android:gravity="center"
-    android:paddingVertical="8dp"
+    android:paddingTop="8dp"
+        android:paddingBottom="8dp"
     android:text="@string/lang_system">
 
 </TextView>

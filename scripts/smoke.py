@@ -1,0 +1,91 @@
+"""Drive the installed launcher on an emulator and fail on any crash.
+
+usage: smoke.py SIGNED_APK   (an emulator must already be booted)
+"""
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "io.spinup.launcher"
+
+
+def adb(*args, check=True):
+    return subprocess.run(["adb", *args], check=check, capture_output=True, text=True).stdout
+
+
+def nodes():
+    for _ in range(10):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+        xml = adb("shell", "cat", "/sdcard/ui.xml", check=False)
+        if xml.startswith("<?xml"):
+            return list(ET.fromstring(xml.encode()).iter("node"))
+        time.sleep(2)
+    sys.exit("could not read the screen")
+
+
+def find(text):
+    for _ in range(8):
+        for n in nodes():
+            if n.get("text", "").lower() == text.lower() and n.get("package") == PKG:
+                x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
+                return (x1 + x2) // 2, (y1 + y2) // 2
+        time.sleep(1)
+    print([n.get("text") for n in nodes() if n.get("text")])
+    sys.exit(f"not on screen: {text}")
+
+
+def tap(text):
+    x, y = find(text)
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(1)
+
+
+def swipe(x1, y1, x2, y2, ms=150):
+    adb("shell", "input", "swipe", *map(str, (x1, y1, x2, y2, ms)))
+    time.sleep(2)
+
+
+def home():
+    adb("shell", "input", "keyevent", "HOME")
+    time.sleep(2)
+
+
+adb("install", "-r", sys.argv[1])
+adb("shell", "cmd", "package", "set-home-activity", f"{PKG}/.MainActivity")
+adb("logcat", "-c")
+w, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+home()
+find("Spinup")
+print("home screen shown")
+
+swipe(w // 2, h * 3 // 4, w // 2, h // 4)  # up: app drawer
+adb("shell", "input", "text", "zzzz")
+find("No apps found")
+print("app drawer and search work")
+home()
+home()
+
+swipe(w // 2, h * 2 // 3, w // 2, h * 2 // 3, 2000)  # long press: settings
+find("Appearance")
+tap("Theme mode")
+tap("Dark")
+find("Appearance")
+print("settings and theme change work")
+tap("Hidden apps")
+find("No apps found")
+adb("shell", "input", "keyevent", "BACK")
+home()
+
+tap("Spinup")
+tap("Run")
+find("Cancel")
+print("run screen works")
+home()
+find("Spinup")
+
+crashes = adb("logcat", "-d", "-b", "crash")
+if PKG in crashes:
+    sys.exit(crashes)
+print("smoke test passed")
