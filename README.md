@@ -264,6 +264,15 @@ spinup simulate -- COMMAND     # protocol simulator: executes nothing
 
 The app is a text-based home screen. **Spinup**, bottom right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback.
 
+### Which apps it opens
+
+Only Android's required apps (the list is in `Allowlist.java`) and apps signed with the phone's own
+platform key. Device management apps are refused. Settings has a **Blocked apps** page that opens each
+one's system page, where you can restrict its battery use, force stop or disable it.
+
+This limits what the launcher opens. It does not stop an app that the system, a notification or
+another app starts.
+
 ### What the app is allowed to do
 
 - No internet permission. Three permissions: expand the status bar, open the alarm app, ask to uninstall an app.

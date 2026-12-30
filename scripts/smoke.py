@@ -60,11 +60,16 @@ home()
 find("Spinup")
 print("home screen shown")
 
-swipe(w // 2, h * 3 // 4, w // 2, h // 4)  # up: app drawer
-adb("shell", "input", "text", "zzzz")
-find("No apps found")
-print("app drawer and search work")
-home()
+def open_drawer():
+    swipe(w // 2, h * 3 // 4, w // 2, h // 4)
+
+
+open_drawer()
+tap("Settings")  # on the allowlist, so it opens
+resumed = adb("shell", "dumpsys", "activity", "activities")
+if not re.search(r"ResumedActivity.*com\.android\.settings", resumed):
+    sys.exit("Settings did not open from the drawer")
+print("app drawer opens an allowed app")
 home()
 
 swipe(w // 2, h * 2 // 3, w // 2, h * 2 // 3, 2000)  # long press: settings
@@ -73,6 +78,9 @@ tap("Theme mode")
 tap("Dark")
 find("Appearance")
 print("settings and theme change work")
+tap("Blocked apps")
+adb("shell", "input", "keyevent", "BACK")
+find("Appearance")
 tap("Hidden apps")
 find("No apps found")
 adb("shell", "input", "keyevent", "BACK")

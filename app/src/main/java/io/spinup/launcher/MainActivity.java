@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.LauncherApps;
+import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.net.Uri;
@@ -181,6 +182,10 @@ public final class MainActivity extends Activity {
                 toast("App not found");
                 return;
             }
+            if (!AppInfo.allowed(this, pkg, user)) {
+                toast("Blocked app");
+                return;
+            }
             LauncherApps launcher = (LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE);
             launcher.startMainActivity(component, user, null, null);
         } catch (RuntimeException e) {
@@ -207,18 +212,30 @@ public final class MainActivity extends Activity {
         } else if (slot.equals("SWIPE_UP")) {
             showDrawer(DrawerScreen.LAUNCH, false);
         } else if (slot.equals("SWIPE_RIGHT") || slot.equals("SWIPE_DOWN")) {
-            open(new Intent(Intent.ACTION_DIAL));
+            openAllowed(new Intent(Intent.ACTION_DIAL));
         } else if (slot.equals("CLICK_CLOCK")) {
-            open(new Intent(AlarmClock.ACTION_SHOW_ALARMS));
+            openAllowed(new Intent(AlarmClock.ACTION_SHOW_ALARMS));
         } else if (slot.equals("CLICK_DATE")) {
             Uri now = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
                     .appendPath(String.valueOf(System.currentTimeMillis())).build();
-            if (!open(new Intent(Intent.ACTION_VIEW, now))) {
-                open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR));
+            if (!openAllowed(new Intent(Intent.ACTION_VIEW, now))) {
+                openAllowed(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR));
             }
         } else {
-            open(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
+            openAllowed(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
         }
+    }
+
+    /** Sends a gesture's request straight to an allowed app, never to a chooser. */
+    private boolean openAllowed(Intent intent) {
+        Policy policy = new Policy(this);
+        for (ResolveInfo r : getPackageManager().queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)) {
+            if (policy.allows(r.activityInfo.applicationInfo)) {
+                return open(new Intent(intent).setClassName(r.activityInfo.packageName, r.activityInfo.name));
+            }
+        }
+        toast("No allowed app for this");
+        return false;
     }
 
     boolean open(Intent intent) {

@@ -99,4 +99,6 @@
     <string name="load_backup">Load Backup</string>
     <string name="store_backup">Store Backup</string>
 
+    <string name="blocked_apps">Blocked apps</string>
+
 </resources>

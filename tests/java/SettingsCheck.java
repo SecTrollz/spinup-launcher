@@ -1,3 +1,4 @@
+import io.spinup.launcher.Allowlist;
 import io.spinup.launcher.Settings;
 
 import java.util.Arrays;
@@ -23,6 +24,10 @@ public final class SettingsCheck {
         throw new AssertionError("accepted " + k + "=" + v);
     }
 
+    static void allow(boolean want, String pkg, boolean system, boolean platform, boolean manager) {
+        if (Allowlist.allows(pkg, system, platform, manager) != want) throw new AssertionError(pkg);
+    }
+
     public static void main(String[] args) {
         ok("SHOW_TIME", true);
         ok("HOME_APPS_NUM", 15);
@@ -44,6 +49,15 @@ public final class SettingsCheck {
         no("HIDDEN_APPS", "com.example.app");
         no("HIDDEN_APPS", Arrays.asList("../x"));
         no("unknown", "value");
+        // pkg, system app, platform-signed, device manager
+        allow(true, "com.android.dialer", true, false, false);
+        allow(false, "com.android.dialer", false, false, false); // sideloaded under a listed name
+        allow(true, "com.vendor.tool", true, true, false);
+        allow(false, "com.vendor.tool", true, false, false);
+        allow(false, "com.example.game", false, false, false);
+        allow(false, "com.vendor.mdm", true, true, true);
+        allow(false, "com.android.chrome", true, false, true);
+        allow(true, "com.android.settings", true, false, true);
         System.out.println("SettingsCheck passed");
     }
 }

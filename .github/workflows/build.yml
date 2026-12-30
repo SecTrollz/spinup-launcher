@@ -28,7 +28,7 @@ jobs:
     - name: Java tests
       run: |
         javac -d /tmp/jt app/src/main/java/io/spinup/{Protocol,Workloads,Broker,SimModule}.java \
-          app/src/main/java/io/spinup/launcher/Settings.java tests/java/*.java
+          app/src/main/java/io/spinup/launcher/{Settings,Allowlist}.java tests/java/*.java
         java -cp /tmp/jt VectorTest
         java -cp /tmp/jt SettingsCheck
     - name: Build unsigned release APK
