@@ -51,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [28, 34]
+        api: [28, 36]
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with: {persist-credentials: false}
@@ -88,6 +88,11 @@ jobs:
       run: PATH="$ANDROID_HOME/platform-tools:$PATH" timeout 600 python3 scripts/smoke.py test.apk
     - name: Check the background guard
       run: PATH="$ANDROID_HOME/platform-tools:$PATH" timeout 300 python3 scripts/guard_test.py
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      if: always()
+      with:
+        name: screens-${{ matrix.api }}
+        path: screens/
 
   # Signs on main only. This job holds the key and runs nothing from the repository.
   sign:

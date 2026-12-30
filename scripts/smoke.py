@@ -2,6 +2,7 @@
 
 usage: smoke.py SIGNED_APK   (an emulator must already be booted)
 """
+import os
 import re
 import subprocess
 import sys
@@ -48,6 +49,12 @@ def swipe(x1, y1, x2, y2, ms=150):
     time.sleep(2)
 
 
+def shot(name):
+    os.makedirs("screens", exist_ok=True)
+    with open(f"screens/{name}.png", "wb") as f:
+        subprocess.run(["adb", "exec-out", "screencap", "-p"], check=True, stdout=f)
+
+
 def home():
     adb("shell", "input", "keyevent", "HOME")
     time.sleep(2)
@@ -60,6 +67,7 @@ w, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
 home()
 find("Spinup")
 print("home screen shown")
+shot("home")
 
 def open_drawer():
     for attempt in range(1, 4):  # a slow emulator can drop the first gesture
@@ -76,6 +84,7 @@ def resumed():
 
 open_drawer()
 find("Settings")  # listed, because it is on the allowlist
+shot("drawer")
 adb("shell", "input", "text", "Settin")  # a single match opens by itself
 time.sleep(5)
 if not any("com.android.settings" in line for line in resumed()):
@@ -92,6 +101,7 @@ tap("Theme mode")
 tap("Dark")
 find("Appearance")
 print("settings and theme change work")
+shot("settings")
 def back_to_settings():
     for _ in range(2):  # the first press may only close the keyboard
         adb("shell", "input", "keyevent", "BACK")
@@ -119,6 +129,7 @@ home()
 tap("Spinup")
 tap("Run")
 find("Cancel")
+shot("run")
 print("run screen works")
 home()
 find("Spinup")

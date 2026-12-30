@@ -1,5 +1,9 @@
 package io.spinup.launcher;
 
+import android.os.Build;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
@@ -63,6 +67,7 @@ public final class MainActivity extends Activity {
         root.setFilterTouchesWhenObscured(true);
         setContentView(root);
         setupWindow();
+        registerBack();
         if (getResources().getConfiguration().smallestScreenWidthDp < 600) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         }
@@ -128,6 +133,32 @@ public final class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         showHome();
+    }
+
+    /** Android 16 no longer calls onBackPressed. The new callback is reached by name. */
+    private void registerBack() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        try {
+            Class<?> type = Class.forName("android.window.OnBackInvokedCallback");
+            Object callback = Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type},
+                    new InvocationHandler() {
+                        @Override public Object invoke(Object proxy, Method method, Object[] args) {
+                            switch (method.getName()) {
+                                case "onBackInvoked": onBackPressed(); return null;
+                                case "equals": return proxy == args[0];
+                                case "hashCode": return System.identityHashCode(proxy);
+                                case "toString": return "SpinupBack";
+                                default: return null;
+                            }
+                        }
+                    });
+            Object dispatcher = Activity.class.getMethod("getOnBackInvokedDispatcher").invoke(this);
+            Class.forName("android.window.OnBackInvokedDispatcher")
+                    .getMethod("registerOnBackInvokedCallback", int.class, type)
+                    .invoke(dispatcher, 0, callback);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @Override public void onBackPressed() {
