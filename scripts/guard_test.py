@@ -17,18 +17,34 @@ def fail(why):
 
 
 subprocess.run(["adb", "push", "scripts/guard.sh", GUARD], check=True, capture_output=True)
+sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; svc power stayon true")
 installed = sh("pm list packages").split()
-for app in ("com.google.android.apps.maps", "com.google.android.youtube",
+# pick an app that really stays running on this image
+for app in ("com.android.documentsui", "com.google.android.youtube", "com.google.android.apps.maps",
             "com.google.android.apps.docs", "com.android.camera2"):
-    if "package:" + app in installed:
+    if "package:" + app not in installed:
+        continue
+    sh(f"monkey -p {app} -c android.intent.category.LAUNCHER 1")
+    time.sleep(15)
+    alive = sh(f"pidof {app}")
+    sh(f"input keyevent HOME; am force-stop {app}")
+    if alive:
         break
 else:
-    fail("no test app on this image")
+    fail("no test app stays running on this image")
+print("test app:", app)
 
-sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; svc power stayon true")
+report = sh(f"sh {GUARD} audit")
+print(report)
+if "USB debugging: 1" not in report:
+    fail("audit did not report debugging state")
 before = sh(f"cmd appops get {app} RUN_ANY_IN_BACKGROUND")
 saver = sh("cmd netpolicy get restrict-background")
-print(sh(f"sh {GUARD} preview"))
+preview = sh(f"sh {GUARD} preview")
+print(preview)
+stopped, kept = preview.split("Left alone:")
+if set(stopped.split()) & set(kept.split()):
+    fail("an app is both left alone and stopped")
 print(sh(f"IDLE=15 TICK=3 sh {GUARD} start"))
 time.sleep(5)
 if "ignore" not in sh(f"cmd appops get {app} RUN_ANY_IN_BACKGROUND"):

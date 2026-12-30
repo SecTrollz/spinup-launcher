@@ -300,6 +300,7 @@ no change to the operating system:
 
 ```
 adb push scripts/guard.sh /data/local/tmp/
+adb shell sh /data/local/tmp/guard.sh audit     # who holds accessibility, admin, overlay, install powers
 adb shell sh /data/local/tmp/guard.sh preview   # what it would and would not touch
 adb shell sh /data/local/tmp/guard.sh start
 adb shell sh /data/local/tmp/guard.sh status    # log of every action
@@ -311,8 +312,8 @@ when the screen turns off, so background music and downloads stop too. A stopped
 app receives no notifications until you open it. Phone, SMS, clock, keyboard,
 home and Google Play services are left alone. Accessibility services and VPN apps
 are not: stopping one switches its service or tunnel off until you turn it back on,
-and `stop` does not turn it back on. Starting the guard needs USB or wireless
-debugging. Data
+and `stop` does not turn it back on. Starting the guard needs debugging. Use a USB cable:
+wireless debugging opens a network listener, which Spinup's design avoids. Data
 Saver limits background data on metered networks, not Wi-Fi. The guard ends at
 reboot and has to be started again.
 

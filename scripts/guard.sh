@@ -2,7 +2,7 @@
 # Spinup guard: stops apps you are not using. Runs on the phone with ADB (shell) rights.
 #
 #   adb push scripts/guard.sh /data/local/tmp/
-#   adb shell sh /data/local/tmp/guard.sh preview | start | status | stop
+#   adb shell sh /data/local/tmp/guard.sh audit | preview | start | status | stop
 #
 # An app counts as used while it is on screen. About two minutes after it leaves
 # the screen (or the screen turns off) it is force-stopped. Guarded apps also get
@@ -37,13 +37,22 @@ exempt() {
     echo io.spinup.launcher
     for p in com.android.settings com.android.systemui com.android.phone com.android.shell \
              com.google.android.gms com.google.android.gsf com.android.vending \
-             com.android.deskclock com.google.android.deskclock; do echo $p; done
+             com.android.deskclock com.google.android.deskclock \
+             com.android.dialer com.google.android.dialer \
+             com.android.messaging com.google.android.apps.messaging; do echo $p; done
     for key in dialer_default_application sms_default_application; do
         settings get secure $key
     done
+    # current phone and messaging apps (Android 10 and later)
+    for role in DIALER SMS; do
+        cmd role get-role-holders android.app.role.$role 2>/dev/null | tr ';' '\n' | grep '^[a-z][A-Za-z0-9_.]*$'
+    done
     ime list -s | packages_in
     cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | packages_in
-    cmd package resolve-activity --brief -a android.intent.action.SET_ALARM | packages_in
+    # preinstalled clock apps, so alarms still ring
+    pm list packages -s | sed 's/^package://' > "$STATE/system"
+    cmd package query-activities --brief -a android.intent.action.SHOW_ALARMS | packages_in |
+        while read -r p; do grep -qxF "$p" "$STATE/system" && echo "$p"; done
 }
 
 # Guarded: installed apps, preinstalled apps with an icon, accessibility and VPN apps.
@@ -53,7 +62,23 @@ guarded() {
         pm list packages -3 | sed 's/^package://'
         special
         cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | packages_in
-    } | sort -u | grep -vxF -f "$STATE/exempt"
+    } | sort -u | while read -r p; do
+        grep -qxF "$p" "$STATE/exempt" || echo "$p"
+    done
+}
+
+# Read-only report of who holds the powers most often abused.
+audit() {
+    section() { echo; echo "$1:"; sed 's/^/  /' | grep -vE '^  (null)?$' || echo "  none"; }
+    settings get secure enabled_accessibility_services | tr ':' '\n' | section "Accessibility services switched on"
+    settings get secure enabled_notification_listeners | tr ':' '\n' | section "Apps that read your notifications"
+    dumpsys device_policy | grep -oE '[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+' | sort -u | section "Device admins"
+    cmd appops query-op SYSTEM_ALERT_WINDOW allow 2>&1 | section "Apps allowed to draw over other apps"
+    cmd appops query-op REQUEST_INSTALL_PACKAGES allow 2>&1 | section "Apps allowed to install other apps"
+    settings get secure always_on_vpn_app | section "Always-on VPN"
+    settings get global http_proxy | section "Network proxy"
+    echo
+    echo "USB debugging: $(settings get global adb_enabled)   Wireless debugging: $(settings get global adb_wifi_enabled)   (1 = on)"
 }
 
 on_screen() {
@@ -93,6 +118,9 @@ sweep() {
 alive() { [ -f "$STATE/pid" ] && grep -q guard "/proc/$(cat "$STATE/pid")/cmdline" 2>/dev/null; }
 
 case "$1" in
+audit)
+    audit
+    ;;
 preview)
     mkdir -p "$STATE"
     echo "Would be stopped when unused:"; guarded | sed 's/^/  /'
@@ -135,6 +163,6 @@ stop)
     echo "stopped, settings restored"
     ;;
 *)
-    echo "usage: guard.sh preview|start|status|stop"; exit 2
+    echo "usage: guard.sh audit|preview|start|status|stop"; exit 2
     ;;
 esac
