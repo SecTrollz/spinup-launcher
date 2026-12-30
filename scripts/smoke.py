@@ -87,9 +87,19 @@ tap("Theme mode")
 tap("Dark")
 find("Appearance")
 print("settings and theme change work")
+def back_to_settings():
+    for _ in range(2):  # the first press may only close the keyboard
+        adb("shell", "input", "keyevent", "BACK")
+        time.sleep(2)
+        if any(n.get("text") == "Appearance" for n in nodes()):
+            return
+    find("Appearance")
+
+
 tap("Blocked apps")
-adb("shell", "input", "keyevent", "BACK")
-find("Appearance")
+time.sleep(2)
+back_to_settings()
+print("blocked apps page works")
 tap("Hidden apps")
 find("No apps found")
 adb("shell", "input", "keyevent", "BACK")
