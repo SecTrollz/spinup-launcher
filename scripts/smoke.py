@@ -64,12 +64,21 @@ def open_drawer():
     swipe(w // 2, h * 3 // 4, w // 2, h // 4)
 
 
+def resumed():
+    out = adb("shell", "dumpsys", "activity", "activities")
+    return [line.strip() for line in out.splitlines() if "ResumedActivity" in line]
+
+
 open_drawer()
-tap("Settings")  # on the allowlist, so it opens
-resumed = adb("shell", "dumpsys", "activity", "activities")
-if not re.search(r"ResumedActivity.*com\.android\.settings", resumed):
+find("Settings")  # listed, because it is on the allowlist
+adb("shell", "input", "text", "Settin")  # a single match opens by itself
+time.sleep(5)
+if not any("com.android.settings" in line for line in resumed()):
+    print("resumed:", resumed())
+    print("on screen:", [n.get("text") for n in nodes() if n.get("text")])
+    print(adb("logcat", "-d", "-t", "200", "ActivityTaskManager:I", "ActivityManager:I", "AndroidRuntime:E", "*:S"))
     sys.exit("Settings did not open from the drawer")
-print("app drawer opens an allowed app")
+print("app drawer and search open an allowed app")
 home()
 
 swipe(w // 2, h * 2 // 3, w // 2, h * 2 // 3, 2000)  # long press: settings
