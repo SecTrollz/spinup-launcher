@@ -253,7 +253,18 @@ spinup simulate -- COMMAND     # protocol simulator: executes nothing
 - The per-run key in the Linux profile is held in the CLI's memory. It exercises the same checks as the protocol, but the same host creates and verifies it, so it is **not** independent authorization.
 - Exit status is the command's own; `125` means Spinup refused or failed.
 
-The app is a text-based home screen. **Spinup**, top right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback. The app requests no internet permission.
+The app is a text-based home screen. **Spinup**, top right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback. The app has internet permission for the tunnel only.
+
+## Tunnel
+
+**Spinup → Tunnel** sends all apps, or the ones you choose, through your own WireGuard server using the official WireGuard library.
+
+1. Copy the phone's public key from the Tunnel screen.
+2. On your server: `sh server/wireguard-setup.sh PHONE_PUBLIC_KEY`, and allow inbound UDP 51820.
+3. Enter the server's address and public key, then **Connect**.
+4. In Android's VPN settings, turn on **Always-on VPN** and **Block connections without VPN**. With blocking on, apps you left out of the tunnel get no network.
+
+It hides traffic from anyone between the phone and your server. It does not hide the server's address, timing or traffic size, protect traffic after the server, or protect a compromised phone. IPv6 is blocked while connected.
 
 ## Repository layout
 

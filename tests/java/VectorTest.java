@@ -38,6 +38,16 @@ public class VectorTest {
             throw new AssertionError("expired request accepted");
         } catch (SecurityException expected) {
         }
+        String key = new String(new char[43]).replace('\0', 'A') + "=";
+        String conf = io.spinup.TunnelConfig.build(key, key, "vpn.example.com:51820", "1.1.1.1", Arrays.asList("a.b"));
+        if (!conf.contains("IncludedApplications = a.b\n")) throw new AssertionError(conf);
+        for (String bad : new String[] {"host", "host:1\nAllowedIPs = 10.0.0.0/8", ""}) {
+            try {
+                io.spinup.TunnelConfig.build(key, key, bad, "1.1.1.1", Arrays.<String>asList());
+                throw new AssertionError("accepted " + bad);
+            } catch (IllegalArgumentException expected) {
+            }
+        }
         if (args.length > 0) { // regenerate the cross-language signature vector
             java.security.KeyPair k = Protocol.newKey();
             byte[] spki = k.getPublic().getEncoded();

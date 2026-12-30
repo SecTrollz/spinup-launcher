@@ -45,6 +45,11 @@ public final class RunActivity extends Activity {
         limits = text(root, "", 14);
 
         Button run = button(root, "Run");
+        button(root, "Tunnel").setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                startActivity(new android.content.Intent(RunActivity.this, TunnelActivity.class));
+            }
+        });
         log = text(root, "", 14);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);
