@@ -309,7 +309,10 @@ adb shell sh /data/local/tmp/guard.sh stop      # restores previous settings
 An app is force-stopped within about two minutes of leaving the screen, including
 when the screen turns off, so background music and downloads stop too. A stopped
 app receives no notifications until you open it. Phone, SMS, clock, keyboard,
-home, VPN, accessibility services and Google Play services are left alone. Data
+home and Google Play services are left alone. Accessibility services and VPN apps
+are not: stopping one switches its service or tunnel off until you turn it back on,
+and `stop` does not turn it back on. Starting the guard needs USB or wireless
+debugging. Data
 Saver limits background data on metered networks, not Wi-Fi. The guard ends at
 reboot and has to be started again.
 

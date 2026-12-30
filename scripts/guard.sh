@@ -24,28 +24,34 @@ log() {
 
 packages_in() { sed -n 's/^ *\([A-Za-z0-9_.]*\)\/.*/\1/p'; }
 
-# Never touched: what the phone needs to ring, wake you, type, and stay protected.
+# Accessibility services and VPN apps get no pass: they are stopped like any other app.
+special() {
+    settings get secure enabled_accessibility_services | tr ':' '\n' | packages_in
+    cmd package query-services --brief -a android.accessibilityservice.AccessibilityService | packages_in
+    cmd package query-services --brief -a android.net.VpnService | packages_in
+}
+
+# Never touched: what the phone needs to ring, wake you and type.
 exempt() {
     echo android
     echo io.spinup.launcher
     for p in com.android.settings com.android.systemui com.android.phone com.android.shell \
              com.google.android.gms com.google.android.gsf com.android.vending \
              com.android.deskclock com.google.android.deskclock; do echo $p; done
-    for key in dialer_default_application sms_default_application always_on_vpn_app; do
+    for key in dialer_default_application sms_default_application; do
         settings get secure $key
     done
-    settings get secure enabled_accessibility_services | tr ':' '\n' | packages_in
     ime list -s | packages_in
     cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | packages_in
     cmd package resolve-activity --brief -a android.intent.action.SET_ALARM | packages_in
-    cmd package query-services --brief -a android.net.VpnService | packages_in
 }
 
-# Guarded: installed apps, plus preinstalled apps that have an icon.
+# Guarded: installed apps, preinstalled apps with an icon, accessibility and VPN apps.
 guarded() {
     exempt | sort -u > "$STATE/exempt"
     {
         pm list packages -3 | sed 's/^package://'
+        special
         cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | packages_in
     } | sort -u | grep -vxF -f "$STATE/exempt"
 }
