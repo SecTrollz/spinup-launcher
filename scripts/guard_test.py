@@ -20,7 +20,7 @@ subprocess.run(["adb", "push", "scripts/guard.sh", GUARD], check=True, capture_o
 sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; svc power stayon true")
 installed = sh("pm list packages").split()
 # pick an app that really stays running on this image
-for app in ("com.google.android.apps.maps", "com.android.documentsui", "com.google.android.youtube",
+for app in ("com.android.documentsui", "com.google.android.youtube", "com.google.android.apps.maps",
             "com.google.android.apps.docs", "com.android.camera2"):
     if "package:" + app not in installed:
         continue

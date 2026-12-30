@@ -71,10 +71,12 @@ def plan():
     if not platform:
         sys.exit("could not read the platform signature; nothing was changed")
     admins = set(re.findall(r"ComponentInfo\{([\w.]+)/", adb("dumpsys", "device_policy")))
-    keep = KEEP | in_use()
+    keep = (KEEP & system) | {"io.spinup.launcher"} | in_use()
     off = []
     for pkg in sorted(launchable() & enabled):
-        if not PACKAGE.fullmatch(pkg) or pkg in keep or any(w in pkg.lower() for w in KEEP_WORDS):
+        # names are only trusted on preinstalled apps: a sideloaded app can call itself anything
+        trusted_name = pkg in system and any(w in pkg.lower() for w in KEEP_WORDS)
+        if not PACKAGE.fullmatch(pkg) or pkg in keep or trusted_name:
             continue
         if pkg in admins:
             print(f"! device admin, remove it by hand in Settings: {pkg}")

@@ -33,13 +33,17 @@ special() {
 
 # Never touched: what the phone needs to ring, wake you and type.
 exempt() {
+    pm list packages -s | sed 's/^package://' > "$STATE/system"
     echo android
     echo io.spinup.launcher
+    # by name, but only the preinstalled copy: a sideloaded app can borrow a name
     for p in com.android.settings com.android.systemui com.android.phone com.android.shell \
              com.google.android.gms com.google.android.gsf com.android.vending \
              com.android.deskclock com.google.android.deskclock \
              com.android.dialer com.google.android.dialer \
-             com.android.messaging com.google.android.apps.messaging; do echo $p; done
+             com.android.messaging com.google.android.apps.messaging; do
+        grep -qxF "$p" "$STATE/system" && echo "$p"
+    done
     for key in dialer_default_application sms_default_application; do
         settings get secure $key
     done
@@ -47,10 +51,10 @@ exempt() {
     for role in DIALER SMS; do
         cmd role get-role-holders android.app.role.$role 2>/dev/null | tr ';' '\n' | grep '^[a-z][A-Za-z0-9_.]*$'
     done
-    ime list -s | packages_in
+    # only the keyboard in use, not every keyboard switched on
+    settings get secure default_input_method | packages_in
     cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | packages_in
     # preinstalled clock apps, so alarms still ring
-    pm list packages -s | sed 's/^package://' > "$STATE/system"
     cmd package query-activities --brief -a android.intent.action.SHOW_ALARMS | packages_in |
         while read -r p; do grep -qxF "$p" "$STATE/system" && echo "$p"; done
 }
@@ -135,6 +139,9 @@ start)
     restrict
     nohup setsid sh "$SELF" run >/dev/null 2>&1 &
     echo "started; log: $STATE/guard.log"
+    [ "$(settings get global adb_wifi_enabled)" = 1 ] &&
+        echo "WARNING: wireless debugging is on. It is a network listener; start over USB and turn it off."
+    true
     ;;
 run)
     echo $$ > "$STATE/pid"
