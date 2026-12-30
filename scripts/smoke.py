@@ -17,6 +17,7 @@ def adb(*args, check=True):
 
 def nodes():
     for _ in range(10):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False)  # never read an old screen
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
         xml = adb("shell", "cat", "/sdcard/ui.xml", check=False)
         if xml.startswith("<?xml"):
@@ -101,6 +102,12 @@ def back_to_settings():
 
 
 tap("Blocked apps")
+for _ in range(15):  # wait for the list to replace the settings page
+    if not any(n.get("text") == "Appearance" for n in nodes()):
+        break
+    time.sleep(1)
+else:
+    sys.exit("Blocked apps page did not open")
 time.sleep(2)
 back_to_settings()
 print("blocked apps page works")
