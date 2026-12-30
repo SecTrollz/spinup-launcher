@@ -264,22 +264,14 @@ spinup simulate -- COMMAND     # protocol simulator: executes nothing
 
 The app is a text-based home screen. **Spinup**, bottom right, opens the run broker, which lists sample workloads from `app/src/main/assets/workloads.conf`. Only the simulator runs on the phone; the Linux and module profiles fail with no fallback.
 
-### Which apps it opens
+### Apps and the security check
 
-Only Android's required apps (the list is in `Allowlist.java`) and apps signed with the phone's own
-platform key. Device management apps are refused. Settings has a **Blocked apps** page that opens each
-one's system page, where you can restrict its battery use, force stop or disable it.
-
-This limits what the launcher opens. It does not stop an app that the system, a notification or
-another app starts. To stop the others from running at all, use the phone's debug shell from a computer
-or Termux. It disables (never deletes) everything off the list, shows the plan first, and can be undone:
-
-```sh
-python3 scripts/lockdown.py            # preview
-python3 scripts/lockdown.py --apply    # disable, and save an undo file
-```
-
-It leaves on the Play Store and Play services (for updates), your keyboard, the home app and emergency apps.
+The launcher shows and opens every app. Settings, then Security check, lists what holds
+the powers most often abused (accessibility, notification access, device admin, added
+certificates, overlay, installing apps, VPN, proxy, debugging, screen lock, update level)
+with a shortcut to the setting for each. It changes nothing and needs no permission.
+`scripts/lockdown.py` is the separate, optional way to disable apps that are not in
+`Allowlist.java`.
 
 ### What the app is allowed to do
 

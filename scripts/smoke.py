@@ -83,7 +83,6 @@ def resumed():
 
 
 open_drawer()
-find("Settings")  # listed, because it is on the allowlist
 shot("drawer")
 adb("shell", "input", "text", "Settin")  # a single match opens by itself
 time.sleep(5)
@@ -102,25 +101,14 @@ tap("Dark")
 find("Appearance")
 print("settings and theme change work")
 shot("settings")
-def back_to_settings():
-    for _ in range(2):  # the first press may only close the keyboard
-        adb("shell", "input", "keyevent", "BACK")
-        time.sleep(2)
-        if any(n.get("text") == "Appearance" for n in nodes()):
-            return
-    find("Appearance")
-
-
-tap("Blocked apps")
-for _ in range(15):  # wait for the list to replace the settings page
-    if not any(n.get("text") == "Appearance" for n in nodes()):
-        break
-    time.sleep(1)
-else:
-    sys.exit("Blocked apps page did not open")
-time.sleep(2)
-back_to_settings()
-print("blocked apps page works")
+tap("Security check")
+find("Can read your screen and tap for you")
+shot("security")
+seen = [n.get("text") for n in nodes() if n.get("text")]
+print("security check shows:", seen)
+adb("shell", "input", "keyevent", "BACK")
+find("Appearance")
+print("security check works")
 tap("Hidden apps")
 find("No apps found")
 adb("shell", "input", "keyevent", "BACK")

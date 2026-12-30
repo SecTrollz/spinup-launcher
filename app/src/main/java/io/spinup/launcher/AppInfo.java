@@ -33,11 +33,9 @@ final class AppInfo {
     String hiddenKey() { return pkg + "|" + user; }
 
     /**
-     * Allowed apps: the visible ones, only the hidden ones, or all of them.
-     * With blocked set, the apps this launcher refuses to open instead.
+     * Every launchable app: the visible ones, only the hidden ones, or all of them.
      */
-    static List<AppInfo> list(Context c, Prefs prefs, boolean hiddenOnly, boolean includeHidden, boolean blocked) {
-        Policy policy = new Policy(c);
+    static List<AppInfo> list(Context c, Prefs prefs, boolean hiddenOnly, boolean includeHidden) {
         LauncherApps launcher = (LauncherApps) c.getSystemService(Context.LAUNCHER_APPS_SERVICE);
         UserManager users = (UserManager) c.getSystemService(Context.USER_SERVICE);
         Set<String> hidden = prefs.hidden();
@@ -46,7 +44,6 @@ final class AppInfo {
             for (LauncherActivityInfo a : launcher.getActivityList(null, user)) {
                 String pkg = a.getApplicationInfo().packageName;
                 if (pkg.equals(c.getPackageName())) continue;
-                if (policy.allows(a.getApplicationInfo()) == blocked) continue;
                 boolean isHidden = hidden.contains(pkg + "|" + user);
                 if (hiddenOnly ? !isHidden : isHidden && !includeHidden) continue;
                 out.add(new AppInfo(a.getLabel().toString(), pkg, a.getComponentName().getClassName(),
@@ -58,13 +55,6 @@ final class AppInfo {
             @Override public int compare(AppInfo a, AppInfo b) { return collator.compare(a.name(), b.name()); }
         });
         return out;
-    }
-
-    /** Whether this launcher may open the app in that profile. */
-    static boolean allowed(Context c, String pkg, UserHandle user) {
-        LauncherApps launcher = (LauncherApps) c.getSystemService(Context.LAUNCHER_APPS_SERVICE);
-        List<LauncherActivityInfo> entries = launcher.getActivityList(pkg, user);
-        return !entries.isEmpty() && new Policy(c).allows(entries.get(0).getApplicationInfo());
     }
 
     /** The saved profile, or null if it is gone. Never substitutes another profile. */

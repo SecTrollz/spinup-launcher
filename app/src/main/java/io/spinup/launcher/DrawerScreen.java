@@ -24,7 +24,7 @@ import java.util.Set;
 
 /** The searchable app list, also used to pick an app for a shortcut or gesture. */
 final class DrawerScreen {
-    static final String LAUNCH = "LAUNCH", HIDDEN = "HIDDEN", BLOCKED = "BLOCKED";
+    static final String LAUNCH = "LAUNCH", HIDDEN = "HIDDEN";
 
     private static final class Row {
         AppInfo app;
@@ -48,7 +48,6 @@ final class DrawerScreen {
         list = (LinearLayout) root.findViewById(R.id.list);
         search.setGravity(MainActivity.gravity(prefs.drawerAlign()));
         if (mode.equals(HIDDEN)) search.setHint(R.string.hidden_apps);
-        if (mode.equals(BLOCKED)) search.setHint(R.string.blocked_apps);
         if (prefs.first("FIRST_OPEN")) root.findViewById(R.id.appDrawerTip).setVisibility(View.VISIBLE);
 
         if (mode.matches("[0-9]+")) {
@@ -65,7 +64,7 @@ final class DrawerScreen {
             });
         }
 
-        for (AppInfo app : AppInfo.list(main, prefs, mode.equals(HIDDEN), includeHidden, mode.equals(BLOCKED))) add(app);
+        for (AppInfo app : AppInfo.list(main, prefs, mode.equals(HIDDEN), includeHidden)) add(app);
         list.setLayoutAnimation(AnimationUtils.loadLayoutAnimation(main, R.anim.layout_anim_from_bottom));
         emptyHint();
         watchSearch();
@@ -97,10 +96,6 @@ final class DrawerScreen {
     }
 
     private void choose(AppInfo app) {
-        if (mode.equals(BLOCKED)) { // its settings page: restrict battery, force stop, disable
-            main.openAppInfo(app.pkg, app.user);
-            return;
-        }
         if (mode.equals(LAUNCH) || mode.equals(HIDDEN)) {
             main.showHome();
             main.launch(app);
@@ -120,8 +115,7 @@ final class DrawerScreen {
         final TextView renameButton = (TextView) row.view.findViewById(R.id.appRename);
 
         title.setTextSize(prefs.textSize());
-        title.setText(mode.equals(BLOCKED) ? app.name() + "\n" + app.pkg : app.name());
-        if (mode.equals(BLOCKED)) title.setMaxLines(2);
+        title.setText(app.name());
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) title.getLayoutParams();
         params.gravity = MainActivity.gravity(prefs.drawerAlign());
         title.setLayoutParams(params);
@@ -140,7 +134,6 @@ final class DrawerScreen {
         });
         frame.setOnLongClickListener(new View.OnLongClickListener() {
             @Override public boolean onLongClick(View v) {
-                if (mode.equals(BLOCKED)) return false;
                 renameEdit.setText(app.name());
                 actions.setVisibility(View.VISIBLE);
                 return true;

@@ -36,7 +36,7 @@ import java.util.Locale;
 
 /** The home screen. Reads nothing from the intents that open it. */
 public final class MainActivity extends Activity {
-    static final int HOME = 0, DRAWER = 1, SETTINGS = 2;
+    static final int HOME = 0, DRAWER = 1, SETTINGS = 2, AUDIT = 3;
     private static final int SAVE_BACKUP = 1, LOAD_BACKUP = 2;
     private static final int MAX_BACKUP_BYTES = 64 * 1024;
 
@@ -163,6 +163,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (screen == DRAWER && drawerFrom == SETTINGS) showSettings();
+        else if (screen == AUDIT) showSettings();
         else if (screen != HOME) showHome();
     }
 
@@ -176,6 +177,8 @@ public final class MainActivity extends Activity {
     void showHome() { show(new HomeScreen(this).view(), HOME); }
 
     void showSettings() { show(new SettingsScreen(this).view(), SETTINGS); }
+
+    void showAudit() { show(new AuditScreen(this).view(), AUDIT); }
 
     /** mode is DrawerScreen.LAUNCH, DrawerScreen.HIDDEN, or the slot being assigned. */
     void showDrawer(String mode, boolean includeHidden) {
@@ -213,10 +216,6 @@ public final class MainActivity extends Activity {
                 toast("App not found");
                 return;
             }
-            if (!AppInfo.allowed(this, pkg, user)) {
-                toast("Blocked app");
-                return;
-            }
             LauncherApps launcher = (LauncherApps) getSystemService(LAUNCHER_APPS_SERVICE);
             launcher.startMainActivity(component, user, null, null);
         } catch (RuntimeException e) {
@@ -239,43 +238,34 @@ public final class MainActivity extends Activity {
         } else if (slot.equals("SWIPE_UP")) {
             showDrawer(DrawerScreen.LAUNCH, false);
         } else if (slot.equals("SWIPE_RIGHT") || slot.equals("SWIPE_DOWN")) {
-            openAllowed(new Intent(Intent.ACTION_DIAL));
+            openOrToast(new Intent(Intent.ACTION_DIAL));
         } else if (slot.equals("CLICK_CLOCK")) {
             openClock();
         } else if (slot.equals("CLICK_DATE")) {
             Uri now = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
                     .appendPath(String.valueOf(System.currentTimeMillis())).build();
-            if (!openAllowed(new Intent(Intent.ACTION_VIEW, now))) {
-                openAllowed(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR));
+            if (!openOrToast(new Intent(Intent.ACTION_VIEW, now))) {
+                openOrToast(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR));
             }
         } else {
-            openAllowed(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
+            openOrToast(new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
         }
     }
 
-    /** Sends a gesture's request straight to an allowed app, never to a chooser. */
-    private boolean openAllowed(Intent intent) {
-        Policy policy = new Policy(this);
-        for (ResolveInfo r : getPackageManager().queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)) {
-            if (policy.allows(r.activityInfo.applicationInfo)) {
-                return open(new Intent(intent).setClassName(r.activityInfo.packageName, r.activityInfo.name));
-            }
-        }
-        toast("No allowed app for this");
+    private boolean openOrToast(Intent intent) {
+        if (open(intent)) return true;
+        toast("No app for this");
         return false;
     }
 
     /** Opens the clock app's own icon, which needs no alarm permission. */
     private void openClock() {
-        Policy policy = new Policy(this);
         Intent alarms = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
         for (ResolveInfo r : getPackageManager().queryIntentActivities(alarms, 0)) {
-            if (policy.allows(r.activityInfo.applicationInfo)) {
-                launch(r.activityInfo.packageName, "", android.os.Process.myUserHandle());
-                return;
-            }
+            launch(r.activityInfo.packageName, "", android.os.Process.myUserHandle());
+            return;
         }
-        toast("No allowed app for this");
+        toast("No app for this");
     }
 
     boolean open(Intent intent) {

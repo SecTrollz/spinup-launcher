@@ -48,8 +48,8 @@ final class SettingsScreen {
         button(R.string.hidden_apps, new Runnable() {
             @Override public void run() { main.showDrawer(DrawerScreen.HIDDEN, true); }
         });
-        button(R.string.blocked_apps, new Runnable() {
-            @Override public void run() { main.showDrawer(DrawerScreen.BLOCKED, true); }
+        button(R.string.security_check, new Runnable() {
+            @Override public void run() { main.showAudit(); }
         });
         button(main.isDefaultHome() ? R.string.change_default_launcher : R.string.set_as_default_launcher,
                 new Runnable() {
