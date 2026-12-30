@@ -293,6 +293,26 @@ It leaves on the Play Store and Play services (for updates), your keyboard, the 
 
 CI fails if any permission, service or exposed component is added.
 
+## Guard: stopping apps you are not using
+
+The launcher cannot stop other apps. `scripts/guard.sh` does, with ADB rights and
+no change to the operating system:
+
+```
+adb push scripts/guard.sh /data/local/tmp/
+adb shell sh /data/local/tmp/guard.sh preview   # what it would and would not touch
+adb shell sh /data/local/tmp/guard.sh start
+adb shell sh /data/local/tmp/guard.sh status    # log of every action
+adb shell sh /data/local/tmp/guard.sh stop      # restores previous settings
+```
+
+An app is force-stopped within about two minutes of leaving the screen, including
+when the screen turns off, so background music and downloads stop too. A stopped
+app receives no notifications until you open it. Phone, SMS, clock, keyboard,
+home, VPN, accessibility services and Google Play services are left alone. Data
+Saver limits background data on metered networks, not Wi-Fi. The guard ends at
+reboot and has to be started again.
+
 ## Repository layout
 
 ```text
