@@ -3,8 +3,7 @@
     android:accessibilityEventTypes="typeViewClicked"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagDefault"
-    android:canRetrieveWindowContent="true"
+    android:canRetrieveWindowContent="false"
     android:description="@string/accessibility_service_description"
     android:notificationTimeout="100"
-    android:packageNames="io.spinup.launcher.debug, io.spinup.launcher"
-    android:settingsActivity="com.example.android.accessibility.ServiceSettingsActivity" />
+    android:packageNames="io.spinup.launcher.debug, io.spinup.launcher" />
