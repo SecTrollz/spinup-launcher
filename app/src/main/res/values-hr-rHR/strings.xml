@@ -34,7 +34,7 @@
     <string name="triple_tap_lock_message">Kako funkcionira:
         \nNakon dvostrukog dodira, zaslon se isključuje i uređaj se zaključava nakon 5 sekundi.
         \n\nTijekom tog vremena može dva puta dodirnuti zaslon za <b>otključavanje</b> ili triputa dotaknuti bilo kada da se uređaj odmah potpuno zaključa.
-        \n\nPazi: Prije brisanja Spinup Launchera, prvo ISKLJUČI ovo. Hvala.</string>
+        \n\nPazi: Prije brisanja Spinupa, prvo ISKLJUČI ovo. Hvala.</string>
     <string name="auto_show_keyboard">Automatski prikaži tipkovnicu</string>
     <string name="hide">Sakrij</string>
     <string name="status_bar">Prikaži statusnu traku</string>

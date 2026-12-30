@@ -73,7 +73,7 @@
     </FrameLayout>
 
     <FrameLayout
-        android:id="@+id/supportSpinup LauncherLayout"
+        android:id="@+id/supportSpinupLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?attr/primaryShadeDarkColor"
