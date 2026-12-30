@@ -69,10 +69,10 @@ guarded() {
 
 # Read-only report of who holds the powers most often abused.
 audit() {
-    section() { echo; echo "$1:"; sed 's/^/  /' | grep -vE '^  (null)?$' || echo "  none"; }
+    section() { echo; echo "$1:"; sed 's/^/  /' | grep -vE '^  (null|No operations\.)?$' || echo "  none"; }
     settings get secure enabled_accessibility_services | tr ':' '\n' | section "Accessibility services switched on"
     settings get secure enabled_notification_listeners | tr ':' '\n' | section "Apps that read your notifications"
-    dumpsys device_policy | grep -oE '[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+' | sort -u | section "Device admins"
+    dumpsys device_policy | sed -n 's/^ *\([A-Za-z0-9_]*\.[A-Za-z0-9_.]*\/[A-Za-z0-9_.$]*\):.*/\1/p' | sort -u | section "Device admins"
     cmd appops query-op SYSTEM_ALERT_WINDOW allow 2>&1 | section "Apps allowed to draw over other apps"
     cmd appops query-op REQUEST_INSTALL_PACKAGES allow 2>&1 | section "Apps allowed to install other apps"
     settings get secure always_on_vpn_app | section "Always-on VPN"

@@ -20,13 +20,13 @@ subprocess.run(["adb", "push", "scripts/guard.sh", GUARD], check=True, capture_o
 sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; svc power stayon true")
 installed = sh("pm list packages").split()
 # pick an app that really stays running on this image
-for app in ("com.android.documentsui", "com.google.android.youtube", "com.google.android.apps.maps",
+for app in ("com.google.android.apps.maps", "com.android.documentsui", "com.google.android.youtube",
             "com.google.android.apps.docs", "com.android.camera2"):
     if "package:" + app not in installed:
         continue
     sh(f"monkey -p {app} -c android.intent.category.LAUNCHER 1")
-    time.sleep(15)
-    alive = sh(f"pidof {app}")
+    time.sleep(30)
+    alive = sh(f"pidof {app}") and app in sh("dumpsys activity activities | grep ResumedActivity")
     sh(f"input keyevent HOME; am force-stop {app}")
     if alive:
         break
@@ -54,8 +54,10 @@ if "enabled" not in sh("cmd netpolicy get restrict-background"):
 
 sh(f"monkey -p {app} -c android.intent.category.LAUNCHER 1")
 time.sleep(30)
-if not sh(f"pidof {app}"):
+if f"stopped {app}" in sh(f"cat /data/local/tmp/spinup-guard/guard.log"):
     fail(f"{app} was stopped while on screen")
+if not sh(f"pidof {app}"):
+    fail(f"{app} exited by itself while on screen")
 print("app on screen is left running")
 
 sh("input keyevent HOME")
