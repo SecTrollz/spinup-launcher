@@ -32,6 +32,8 @@ final class SimModule {
 
     Reply execute(byte[] request, byte[] sig, List<String> argv, long now)
             throws GeneralSecurityException, IOException {
+        long clock = System.currentTimeMillis() / 1000;
+        if (now > clock + 30 || clock >= now + 60) throw new SecurityException("request is stale or not yet valid");
         if (used || approver == null || !Protocol.verify(approver, request, sig)) {
             throw new SecurityException("authorization rejected");
         }

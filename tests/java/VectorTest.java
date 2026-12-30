@@ -1,5 +1,6 @@
 import io.spinup.Broker;
 import io.spinup.Protocol;
+import io.spinup.SimCheck;
 import io.spinup.Workloads;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -31,6 +32,11 @@ public class VectorTest {
                 throw new AssertionError("should have failed: " + bad[0]);
             } catch (IllegalStateException | SecurityException expected) {
             }
+        }
+        try { // an expired request must be refused
+            SimCheck.stale(w, Arrays.asList("echo", "hello"));
+            throw new AssertionError("expired request accepted");
+        } catch (SecurityException expected) {
         }
         if (args.length > 0) { // regenerate the cross-language signature vector
             java.security.KeyPair k = Protocol.newKey();

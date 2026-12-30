@@ -53,10 +53,11 @@
         style="@style/TextDefault"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="8dp"
         android:layout_marginEnd="24dp"
         android:minHeight="48dp"
+        android:gravity="center"
         android:text="Spinup"
         android:textSize="@dimen/date_size" />
 
